@@ -16,6 +16,23 @@ export default function ContactSection() {
     return `${year}-${month}-${day}`
   }
 
+  const copyToClipboard = async (text: string) => {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text)
+      return
+    }
+
+    const textarea = document.createElement("textarea")
+    textarea.value = text
+    textarea.setAttribute("readonly", "")
+    textarea.style.position = "absolute"
+    textarea.style.left = "-9999px"
+    document.body.appendChild(textarea)
+    textarea.select()
+    document.execCommand("copy")
+    document.body.removeChild(textarea)
+  }
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -71,6 +88,8 @@ Event Type: ${formData.eventType}
 Event Date: ${formattedDate}${formData.checkoutDate ? `\nCheckout Date: ${formattedCheckoutDate}` : ''}
 Guest Count: ${formData.guestCount}
 Message: ${formData.message}`
+
+  void copyToClipboard(message)
 
     // Open Facebook Messenger with the message
     const messengerUrl = `https://m.me/villakathreyna?text=${encodeURIComponent(message)}`

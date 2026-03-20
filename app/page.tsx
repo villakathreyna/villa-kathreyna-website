@@ -6,6 +6,7 @@ import PackagesSection from "@/components/packages-section"
 import RoomsSection from "@/components/rooms-section"
 import WalkInRatesSection from "@/components/walkin-rates-section"
 import VideoShowcaseSection from "@/components/video-showcase-section"
+import CalendarSection from "@/components/calendar-section"
 import ContactSection from "@/components/contact-section"
 import Footer from "@/components/footer"
 
@@ -20,6 +21,7 @@ export default function Home() {
       <PackagesSection />
       <RoomsSection />
       <WalkInRatesSection />
+      <CalendarSection />
       <ContactSection />
       <Footer />
     </main>

@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Check, Crown, ChevronDown, ChevronUp, Clock, Users, Home, Waves, Building, Gem } from "lucide-react"
+import { Check, Crown, ChevronDown, ChevronUp, Clock, Users, Home, Waves, Building, Gem, ExternalLink } from "lucide-react"
 import { motion } from "framer-motion"
 
 const FourPointStar = ({ className }: { className?: string }) => (
@@ -512,40 +512,40 @@ export default function PackagesSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <TabsList className="flex justify-center items-center mb-8 md:mb-12 bg-transparent gap-2 md:gap-3 flex-wrap mx-auto w-full">
+            <TabsList className="flex h-auto w-full flex-wrap justify-center gap-2 bg-transparent mb-8 md:mb-12 mx-auto">
               <TabsTrigger
                 value="venue"
-                className="px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
+                className="flex-none px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
               >
                 Venue Packages
               </TabsTrigger>
               <TabsTrigger
                 value="exclusive"
-                className="px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
+                className="flex-none px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
               >
                 Exclusive Access
               </TabsTrigger>
               <TabsTrigger
                 value="wedding"
-                className="px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
+                className="flex-none px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
               >
                 Weddings
               </TabsTrigger>
               <TabsTrigger
                 value="allin"
-                className="px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
+                className="flex-none px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
               >
                 All-In Wedding
               </TabsTrigger>
               <TabsTrigger
                 value="events"
-                className="px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
+                className="flex-none px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
               >
                 Event Packages
               </TabsTrigger>
               <TabsTrigger
                 value="addons"
-                className="px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
+                className="flex-none px-5 sm:px-6 md:px-8 py-3 md:py-3.5 rounded-full bg-white border-2 border-[#0D7377] text-[#0D7377] font-bold shadow-md hover:shadow-lg hover:bg-[#FAF8F5] data-[state=active]:bg-[#0D7377] data-[state=active]:text-white data-[state=active]:border-[#0D7377] data-[state=active]:shadow-lg transition-all text-xs sm:text-sm md:text-base"
               >
                 Add-Ons
               </TabsTrigger>
@@ -1208,6 +1208,28 @@ export default function PackagesSection() {
             </div>
           </TabsContent>
         </Tabs>
+
+        <motion.div
+          className="mx-auto mt-10 w-full max-w-3xl rounded-2xl border border-[#C5A028]/25 bg-white px-5 py-4 shadow-sm md:px-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-center font-cinzel text-sm uppercase tracking-[0.3em] text-[#C5A028]">See The Full Celebration Catalog</p>
+          <p className="mt-3 text-center text-sm text-[#1A1A1A]/75 md:text-base">
+            Want the complete package matrix in one place? Visit our full rates page for a broader overview and a printable document you can review offline.
+          </p>
+          <a
+            href="https://menu.villakathreyna.com/other-packages"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#C5A028]/30 bg-[#0D7377] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0D7377]/90"
+          >
+            View Full Packages & Rates
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </motion.div>
       </div>
     </section>
   )

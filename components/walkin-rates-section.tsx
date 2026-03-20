@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Sun, Moon, Umbrella, Table, Building, Info, Percent } from "lucide-react"
+import { Sun, Moon, Umbrella, Table, Building, Info, Percent, ExternalLink } from "lucide-react"
 
 export default function WalkInRatesSection() {
   return (
@@ -139,6 +139,22 @@ export default function WalkInRatesSection() {
               </ul>
             </div>
           </div>
+        </div>
+
+        <div className="mx-auto w-full max-w-3xl rounded-2xl border border-[#C5A028]/30 bg-white/90 px-5 py-5 shadow-sm backdrop-blur-sm md:px-6">
+          <p className="text-center font-cinzel text-sm uppercase tracking-[0.3em] text-[#C5A028]">Plan Better, Book Smarter</p>
+          <p className="mt-3 text-center text-sm text-[#1A1A1A]/75 md:text-base">
+            Need the full rate sheet before you decide? Browse the complete pricing guide and open the printable version for quick reference.
+          </p>
+          <a
+            href="https://menu.villakathreyna.com/resort-rates"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#0D7377]/20 bg-[#0D7377] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0D7377]/90"
+          >
+            View Complete Rates
+            <ExternalLink className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>

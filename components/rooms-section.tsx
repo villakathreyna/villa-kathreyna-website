@@ -4,7 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import Image from "next/image"
-import { Check, Wind, Coffee, Bath, Eye, Sofa, DoorOpen, BedDouble, Users, Plus } from "lucide-react"
+import { Check, Wind, Coffee, Bath, Eye, Sofa, DoorOpen, BedDouble, Users, Plus, ExternalLink } from "lucide-react"
 import { motion } from "framer-motion"
 
 const rooms = [
@@ -276,6 +276,28 @@ export default function RoomsSection() {
             </div>
           </div>
         </div>
+
+        <motion.div
+          className="mx-auto mt-8 w-full max-w-3xl rounded-2xl border border-[#C5A028]/25 bg-[#FAF8F5] px-5 py-4 md:px-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-center font-cinzel text-sm uppercase tracking-[0.3em] text-[#C5A028]">Compare Before You Check In</p>
+          <p className="mt-3 text-center text-sm text-[#1A1A1A]/75 md:text-base">
+            For a cleaner side-by-side view of room rates and a printable copy you can share with guests, open our full rate sheet online.
+          </p>
+          <a
+            href="https://menu.villakathreyna.com/rooms"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#C5A028]/30 bg-[#0D7377] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0D7377]/90"
+          >
+            Open Printable Room Rates
+            <ExternalLink className="h-4 w-4" />
+          </a>
+        </motion.div>
       </div>
     </section>
   )

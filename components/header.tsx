@@ -12,6 +12,7 @@ const navLinks = [
   { href: "#packages", label: "Packages" },
   { href: "#rooms", label: "Rooms" },
   { href: "#walkin", label: "Rates" },
+  { href: "#calendar", label: "Calendar" },
   { href: "#contact", label: "Contact" },
 ]
 
