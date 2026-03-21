@@ -80,7 +80,7 @@ export default function HeroSection() {
           >
             <span className="text-white drop-shadow-lg">Villa </span>
             <span className="text-[#D4AF37] drop-shadow-lg" style={{ textShadow: "0 0 40px rgba(212,175,55,0.5)" }}>
-              Kathreyna
+              KathReyna
             </span>
           </motion.h1>
 

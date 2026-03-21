@@ -16,7 +16,7 @@ export default function VideoShowcaseSection() {
         >
           <p className="text-[#C5A028] font-medium tracking-widest uppercase mb-4 font-cinzel">Experience the Magic</p>
           <h2 className="font-cinzel-decorative text-4xl md:text-5xl text-[#0D7377] font-bold mb-6">
-            Villa <span className="text-[#C5A028]">Kathreyna</span>
+            Villa <span className="text-[#C5A028]">KathReyna</span>
           </h2>
           <div className="w-24 h-1 bg-[#C5A028] mx-auto mb-8" />
           <p className="text-lg text-[#1A1A1A]/80 max-w-2xl mx-auto">

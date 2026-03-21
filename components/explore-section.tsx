@@ -77,7 +77,7 @@ export default function ExploreSection() {
         >
           <p className="text-[#C5A028] font-medium tracking-widest uppercase mb-4 font-cinzel">Welcome</p>
           <h2 className="font-cinzel-decorative text-4xl md:text-5xl text-[#0D7377] font-bold mb-6">
-            Explore Villa <span className="text-[#C5A028]">Kathreyna</span>
+            Explore Villa <span className="text-[#C5A028]">KathReyna</span>
           </h2>
           <div className="w-24 h-1 bg-[#C5A028] mx-auto mb-8" />
           <p className="text-lg text-[#1A1A1A]/80 max-w-3xl mx-auto leading-relaxed">

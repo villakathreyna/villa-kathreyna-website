@@ -31,7 +31,7 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-6">
               <Image src="/images/emblem-transparent.png" alt="Villa Kathreyna" width={60} height={60} />
               <div>
-                <h3 className="font-cinzel-decorative text-xl text-[#C5A028] font-bold">Villa Kathreyna</h3>
+                <h3 className="font-cinzel-decorative text-xl text-[#C5A028] font-bold">Villa KathReyna</h3>
                 <p className="text-white/70 text-sm font-cinzel">Event Place & Resort</p>
               </div>
             </div>

@@ -8,6 +8,15 @@ import Image from "next/image"
 import { motion } from "framer-motion"
 
 export default function ContactSection() {
+  const packageSelectionMap: Record<string, string> = {
+    "RK Hall": "RK Hall (No Pool Access)",
+    "RK Hall (with Pool Access)": "RK Hall with Pool Access",
+    "KR Garden & Pool Access": "Garden and Pool Access",
+    "RK Hall and KR Garden & Pool Access": "RK Hall, Garden, Pool Access",
+    "Queen Room": "Queen Suite",
+    "King Room": "King Suite",
+  }
+
   const getTodayDate = () => {
     const today = new Date()
     const year = today.getFullYear()
@@ -45,17 +54,17 @@ export default function ContactSection() {
   })
 
   useEffect(() => {
-    const handlePackageSelect = (e: CustomEvent) => {
-      console.log('Package selected:', e.detail)
-      setFormData(prev => ({ ...prev, eventType: e.detail }))
+    const handlePackageSelect = (e: Event) => {
+      const customEvent = e as CustomEvent<string>
+      const selectedPackage = customEvent.detail
+      const normalizedSelection = packageSelectionMap[selectedPackage] ?? selectedPackage
+      setFormData(prev => ({ ...prev, eventType: normalizedSelection }))
     }
     window.addEventListener('selectPackage', handlePackageSelect as EventListener)
     return () => window.removeEventListener('selectPackage', handlePackageSelect as EventListener)
   }, [])
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-
+  const buildInquiryDetails = () => {
     // Format the date to "Month Day, Year" format
     let formattedDate = formData.eventDate
     if (formData.eventDate) {
@@ -78,7 +87,7 @@ export default function ContactSection() {
       })
     }
 
-    // Create message for Facebook Messenger
+    // Create message for Facebook Messenger and email body
     const message = `Hello Villa Kathreyna! I would like to inquire about booking.
 
 Name: ${formData.name}
@@ -89,7 +98,29 @@ Event Date: ${formattedDate}${formData.checkoutDate ? `\nCheckout Date: ${format
 Guest Count: ${formData.guestCount}
 Message: ${formData.message}`
 
-  void copyToClipboard(message)
+    const emailSubject = `Villa Kathreyna Inquiry - ${formData.eventType || "General Inquiry"}`
+    const emailUrl = `mailto:villakathreynaevents@gmail.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(message)}`
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent("villakathreynaevents@gmail.com")}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(message)}`
+
+    return { message, emailUrl, gmailUrl }
+  }
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null
+    const action = submitter?.value
+    const { message, emailUrl, gmailUrl } = buildInquiryDetails()
+
+    void copyToClipboard(message)
+
+    if (action === "email") {
+      // Use mailto first, then open Gmail compose as a browser fallback.
+      window.location.href = emailUrl
+      setTimeout(() => {
+        window.open(gmailUrl, "_blank", "noopener,noreferrer")
+      }, 400)
+      return
+    }
 
     // Open Facebook Messenger with the message
     const messengerUrl = `https://m.me/villakathreyna?text=${encodeURIComponent(message)}`
@@ -302,17 +333,31 @@ Message: ${formData.message}`
                 />
               </div>
 
-              <motion.button
-                type="submit"
-                className="w-full bg-[#C5A028] text-[#0D7377] py-4 rounded-lg font-bold text-lg hover:bg-[#E8D48B] transition-all flex items-center justify-center gap-2"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.908 1.438 5.503 3.686 7.2V22l3.302-1.813c.88.246 1.814.38 2.78.38h.232c5.523 0 10-4.145 10-9.24S17.523 2 12 2zm1.038 12.463l-2.545-2.72-4.97 2.72 5.466-5.803 2.608 2.72 4.906-2.72-5.465 5.803z" />
-                </svg>
-                Send Inquiry via Facebook Messenger
-              </motion.button>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <motion.button
+                  type="submit"
+                  value="messenger"
+                  className="w-full bg-[#C5A028] text-[#0D7377] py-4 rounded-lg font-bold text-base md:text-lg hover:bg-[#E8D48B] transition-all flex items-center justify-center gap-2"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.908 1.438 5.503 3.686 7.2V22l3.302-1.813c.88.246 1.814.38 2.78.38h.232c5.523 0 10-4.145 10-9.24S17.523 2 12 2zm1.038 12.463l-2.545-2.72-4.97 2.72 5.466-5.803 2.608 2.72 4.906-2.72-5.465 5.803z" />
+                  </svg>
+                  Send via Messenger
+                </motion.button>
+
+                <motion.button
+                  type="submit"
+                  value="email"
+                  className="w-full bg-[#0D7377] text-white py-4 rounded-lg font-bold text-base md:text-lg hover:bg-[#0D7377]/90 transition-all flex items-center justify-center gap-2"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <Mail className="w-5 h-5" />
+                  Send via Email
+                </motion.button>
+              </div>
             </form>
           </motion.div>
 

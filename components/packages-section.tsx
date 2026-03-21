@@ -596,40 +596,16 @@ export default function PackagesSection() {
                       {pkg.rates.map((rate, idx) => (
                         <div key={idx} className="bg-[#FAF8F5] p-3 md:p-4 rounded-lg">
                           <p className="font-bold text-[#0D7377] text-sm md:text-base mb-1">{rate.pax}</p>
-                          {"day" in rate ? (
-                            <div className="space-y-1 text-sm md:text-base">
-                              <div className="flex items-center gap-2">
-                                <span className="text-[#1A1A1A]/60">Day:</span>
-                                <span className="font-bold text-[#C5A028]">₱{rate.day}</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <span className="text-[#1A1A1A]/60">Night:</span>
-                                <span className="font-bold text-[#C5A028]">₱{rate.night}</span>
-                              </div>
+                          <div className="space-y-1 text-sm md:text-base">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[#1A1A1A]/60 whitespace-nowrap">6 hrs:</span>
+                              <span className="font-bold text-[#C5A028]">₱{rate.hours6}</span>
                             </div>
-                          ) : "hours6" in rate ? (
-                            <div className="space-y-1 text-sm md:text-base">
-                              <div className="flex items-center gap-2">
-                                <span className="text-[#1A1A1A]/60 whitespace-nowrap">6 hrs:</span>
-                                <span className="font-bold text-[#C5A028]">₱{rate.hours6}</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <span className="text-[#1A1A1A]/60 whitespace-nowrap">8 hrs:</span>
-                                <span className="font-bold text-[#C5A028]">₱{rate.hours8}</span>
-                              </div>
+                            <div className="flex items-center gap-2">
+                              <span className="text-[#1A1A1A]/60 whitespace-nowrap">8 hrs:</span>
+                              <span className="font-bold text-[#C5A028]">₱{rate.hours8}</span>
                             </div>
-                          ) : (
-                            <div className="space-y-1 text-sm md:text-base">
-                              <div className="flex items-center gap-2">
-                                <span className="text-[#1A1A1A]/60 whitespace-nowrap">4 hrs:</span>
-                                <span className="font-bold text-[#C5A028]">₱{rate.hours4}</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                <span className="text-[#1A1A1A]/60 whitespace-nowrap">6 hrs:</span>
-                                <span className="font-bold text-[#C5A028]">₱{rate.hours6}</span>
-                              </div>
-                            </div>
-                          )}
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -1209,27 +1185,51 @@ export default function PackagesSection() {
           </TabsContent>
         </Tabs>
 
-        <motion.div
-          className="mx-auto mt-10 w-full max-w-3xl rounded-2xl border border-[#C5A028]/25 bg-white px-5 py-4 shadow-sm md:px-6"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          viewport={{ once: true }}
-        >
-          <p className="text-center font-cinzel text-sm uppercase tracking-[0.3em] text-[#C5A028]">See The Full Celebration Catalog</p>
-          <p className="mt-3 text-center text-sm text-[#1A1A1A]/75 md:text-base">
-            Want the complete package matrix in one place? Visit our full rates page for a broader overview and a printable document you can review offline.
-          </p>
-          <a
-            href="https://menu.villakathreyna.com/other-packages"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#C5A028]/30 bg-[#0D7377] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0D7377]/90"
+        <div className="mx-auto mt-10 grid w-full max-w-5xl grid-cols-1 gap-4 md:grid-cols-2">
+          <motion.div
+            className="w-full rounded-2xl border border-[#C5A028]/25 bg-white px-5 py-4 shadow-sm md:px-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            viewport={{ once: true }}
           >
-            View Full Packages & Rates
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </motion.div>
+            <p className="text-center font-cinzel text-sm uppercase tracking-[0.3em] text-[#C5A028]">See The Full Celebration Catalog</p>
+            <p className="mt-3 text-center text-sm text-[#1A1A1A]/75 md:text-base">
+              Want the complete package matrix in one place? Visit our full rates page for a broader overview and a printable document you can review offline.
+            </p>
+            <a
+              href="https://menu.villakathreyna.com/other-packages"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#C5A028]/30 bg-[#0D7377] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0D7377]/90"
+            >
+              View Full Packages & Rates
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </motion.div>
+
+          <motion.div
+            className="w-full rounded-2xl border border-[#C5A028]/25 bg-white px-5 py-4 shadow-sm md:px-6"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <p className="text-center font-cinzel text-sm uppercase tracking-[0.3em] text-[#C5A028]">Catering & Pan Tray Options</p>
+            <p className="mt-3 text-center text-sm text-[#1A1A1A]/75 md:text-base">
+              Looking for flexible food choices? Browse our catering and pan tray selections for gatherings, office events, and special occasions.
+            </p>
+            <a
+              href="https://menu.villakathreyna.com/menu/catering-pan-trays"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#C5A028]/30 bg-[#0D7377] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0D7377]/90"
+            >
+              View Catering & Pan Tray Menu
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          </motion.div>
+        </div>
       </div>
     </section>
   )

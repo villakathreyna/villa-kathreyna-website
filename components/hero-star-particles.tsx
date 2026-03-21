@@ -17,7 +17,7 @@ interface Particle {
 export default function HeroStarParticles() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const particlesRef = useRef<Particle[]>([])
-  const animationFrameRef = useRef<number>()
+  const animationFrameRef = useRef<number | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -89,7 +89,7 @@ export default function HeroStarParticles() {
 
     return () => {
       window.removeEventListener("resize", setCanvasSize)
-      if (animationFrameRef.current) {
+      if (animationFrameRef.current !== null) {
         cancelAnimationFrame(animationFrameRef.current)
       }
     }
