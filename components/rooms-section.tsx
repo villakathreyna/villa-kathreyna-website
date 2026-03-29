@@ -4,7 +4,7 @@ import type React from "react"
 
 import { useState } from "react"
 import Image from "next/image"
-import { Check, Wind, Coffee, Bath, Eye, Sofa, DoorOpen, BedDouble, Users, Plus, ExternalLink } from "lucide-react"
+import { Check, Wind, Coffee, Bath, Eye, Sofa, DoorOpen, BedDouble, Users, Plus, ExternalLink, Waves } from "lucide-react"
 import { motion } from "framer-motion"
 
 const rooms = [
@@ -131,26 +131,55 @@ export default function RoomsSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <h3 className="font-cinzel text-xl text-[#0D7377] font-bold mb-4 text-center">All Rooms Include</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-[#1A1A1A]/80">
-            <span className="flex items-center gap-2 justify-center md:justify-start">
-              <Check className="w-4 h-4 text-[#C5A028]" /> Private Bathroom & Hygiene Kit for 2
-            </span>
-            <span className="flex items-center gap-2 justify-center md:justify-start">
-              <Check className="w-4 h-4 text-[#C5A028]" /> Air-Conditioned Rooms
-            </span>
-            <span className="flex items-center gap-2 justify-center md:justify-start">
-              <Check className="w-4 h-4 text-[#C5A028]" /> Free Breakfast for 2
-            </span>
-            <span className="flex items-center gap-2 justify-center md:justify-start">
-              <Check className="w-4 h-4 text-[#C5A028]" /> Garden, Pool, Terrace & Roof Deck Access
-            </span>
-            <span className="flex items-center gap-2 justify-center md:justify-start">
-              <Check className="w-4 h-4 text-[#C5A028]" /> WiFi Access
-            </span>
-            <span className="flex items-center gap-2 justify-center md:justify-start">
-              <Check className="w-4 h-4 text-[#C5A028]" /> 22 Hours Stay (2pm to 12nn next day)
-            </span>
+          <div className="flex flex-col md:flex-row md:items-start md:gap-6">
+            {/* Shared inclusions */}
+            <div className="flex-1">
+              <p className="font-cinzel text-xs uppercase tracking-widest text-[#C5A028] mb-2 font-bold">All Rooms Include</p>
+              <div className="flex flex-col gap-1.5 text-sm text-[#1A1A1A]/80">
+                <span className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-[#C5A028] flex-shrink-0" /> Private Bathroom & Hygiene Kit for 2
+                </span>
+                <span className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-[#C5A028] flex-shrink-0" /> Air-Conditioned Rooms
+                </span>
+                <span className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-[#C5A028] flex-shrink-0" /> WiFi Access
+                </span>
+                <span className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-[#C5A028] flex-shrink-0" /> Garden, Terrace & Roof Deck Access
+                </span>
+              </div>
+            </div>
+
+            <div className="w-px bg-[#C5A028]/20 self-stretch hidden md:block" />
+
+            {/* 22hrs */}
+            <div className="flex-1 mt-4 md:mt-0">
+              <p className="font-cinzel text-xs uppercase tracking-widest text-[#C5A028] mb-2 font-bold">22-Hr Stay <span className="text-[#1A1A1A]/40 normal-case tracking-normal font-sans font-normal">(2pm – 12nn next day)</span></p>
+              <div className="flex flex-col gap-1.5 text-sm text-[#1A1A1A]/80">
+                <span className="flex items-center gap-2">
+                  <Coffee className="w-4 h-4 text-[#C5A028] flex-shrink-0" /> Free Breakfast for 2
+                </span>
+                <span className="flex items-center gap-2">
+                  <Waves className="w-4 h-4 text-[#C5A028] flex-shrink-0" /> Free Pool Access
+                </span>
+              </div>
+            </div>
+
+            <div className="w-px bg-[#C5A028]/20 self-stretch hidden md:block" />
+
+            {/* 12hrs */}
+            <div className="flex-1 mt-4 md:mt-0">
+              <p className="font-cinzel text-xs uppercase tracking-widest text-[#C5A028] mb-2 font-bold">12-Hr Stay <span className="text-[#1A1A1A]/40 normal-case tracking-normal font-sans font-normal">(add-ons available)</span></p>
+              <div className="flex flex-col gap-1.5 text-sm text-[#1A1A1A]/80">
+                <span className="flex items-center gap-2">
+                  <Coffee className="w-4 h-4 text-[#C5A028] flex-shrink-0" /> Breakfast — <span className="font-semibold text-[#0D7377] ml-0.5">₱200/pax</span>
+                </span>
+                <span className="flex items-center gap-2">
+                  <Waves className="w-4 h-4 text-[#C5A028] flex-shrink-0" /> Pool Access — <span className="font-semibold text-[#0D7377] ml-0.5">₱150/pax</span>
+                </span>
+              </div>
+            </div>
           </div>
         </motion.div>
 
